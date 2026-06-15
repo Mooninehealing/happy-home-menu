@@ -1,0 +1,18 @@
+{
+  "name": "快乐小家",
+  "short_name": "快乐小家",
+  "description": "记录家里会做、爱吃、想再吃一次的私房菜单。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff4df",
+  "theme_color": "#e64f45",
+  "icons": [
+    {
+      "src": "assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
