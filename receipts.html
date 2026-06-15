@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>单据记录 · 快乐小家</title>
+    <link rel="stylesheet" href="styles.css?v=14">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="page-header">
+        <nav class="topbar topbar--plain" aria-label="主导航">
+          <a class="brand" href="index.html#menu" aria-label="返回快乐小家菜单">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img">
+                <path d="M9 22 24 10l15 12v17a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2Z"></path>
+                <path d="M17 27c1.8 4.1 5.1 6.2 9.8 6.2 2.3 0 4.4-.5 6.2-1.6"></path>
+                <path d="M17 24h18"></path>
+              </svg>
+            </span>
+            <span>快乐小家</span>
+          </a>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换深色模式">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </nav>
+        <div class="page-header__content">
+          <p class="eyebrow">小家账本</p>
+          <h1>单据记录</h1>
+          <p>每一次下单保存后，都会收在这里。</p>
+          <a class="button button--primary" href="index.html#menu">回到菜单</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="receipts-page receipts-page--standalone" aria-label="保存的单据">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">已保存</p>
+              <h2>单据记录</h2>
+            </div>
+          </div>
+          <div class="receipt-archive" id="receiptArchive"></div>
+        </section>
+
+        <section class="receipts-page receipts-page--standalone receipts-page--deleted" aria-label="最近删除的单据">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">回收站</p>
+              <h2>最近删除</h2>
+            </div>
+          </div>
+          <div class="receipt-archive" id="deletedReceiptArchive"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="receipts.js?v=14"></script>
+  </body>
+</html>

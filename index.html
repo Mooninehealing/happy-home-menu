@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>快乐小家</title>
+    <link rel="stylesheet" href="styles.css?v=16">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <img class="hero__image" src="assets/menu-table.png" alt="一张温暖的餐桌，上面摆着家常菜和菜单纸">
+        <div class="hero__shade"></div>
+        <nav class="topbar" aria-label="主导航">
+          <a class="brand" href="#menu" aria-label="快乐小家首页">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 48 48" role="img">
+                <path d="M9 22 24 10l15 12v17a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2Z"></path>
+                <path d="M17 27c1.8 4.1 5.1 6.2 9.8 6.2 2.3 0 4.4-.5 6.2-1.6"></path>
+                <path d="M17 24h18"></path>
+              </svg>
+            </span>
+            <span>快乐小家</span>
+          </a>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换深色模式">
+            <span aria-hidden="true">◐</span>
+          </button>
+        </nav>
+        <div class="hero__content">
+          <p class="eyebrow">我们的私房菜单</p>
+          <h1>快乐小家</h1>
+          <p class="hero__copy">把我们会做、爱吃、想再吃一次的菜都收在这里。</p>
+          <div class="hero__actions">
+            <a class="button button--primary" href="#menu">看菜单</a>
+            <a class="button button--ghost" href="receipts.html">看单据</a>
+            <button class="button button--ghost" id="openDishDialog" type="button">添加菜品</button>
+          </div>
+        </div>
+      </header>
+
+      <main>
+        <section class="toolbar" aria-label="菜单筛选">
+          <div class="toolbar__search">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="搜索菜名、备注、食材..." autocomplete="off">
+          </div>
+          <div class="category-tabs" id="categoryTabs" aria-label="菜品分类"></div>
+        </section>
+
+        <section class="menu-layout" id="menu">
+          <aside class="order-panel" aria-label="点菜单">
+            <div>
+              <p class="panel-label">今日想吃</p>
+              <h2>点菜单</h2>
+            </div>
+            <ul class="order-list" id="orderList"></ul>
+            <div class="order-empty" id="orderEmpty">点菜品上的“加入”，就可以安排今天吃什么。</div>
+            <div class="order-total">
+              <span>已选菜品</span>
+              <strong id="orderCount">0</strong>
+            </div>
+            <button class="button button--primary button--wide" id="placeOrder" type="button">下单</button>
+            <button class="button button--wide" id="clearOrder" type="button">清空</button>
+            <div class="backup-panel">
+              <p class="panel-label">备份</p>
+              <button class="button button--wide" id="exportBackup" type="button">导出备份</button>
+              <label class="button button--wide backup-import">
+                导入备份
+                <input id="importBackup" type="file" accept="application/json,.json">
+              </label>
+              <div class="backup-status" id="backupStatus" aria-live="polite"></div>
+            </div>
+          </aside>
+
+          <section class="menu-board" aria-label="菜品菜单">
+            <div class="section-heading">
+              <p class="eyebrow">小家厨房供应</p>
+              <h2>菜单</h2>
+            </div>
+            <div class="dish-grid" id="dishGrid"></div>
+            <p class="no-results" id="noResults">菜单还是空的。添加第一道菜吧。</p>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="dish-dialog" id="dishDialog">
+      <form method="dialog" class="dish-form" id="dishForm">
+        <div class="dialog-head">
+          <div>
+            <p class="panel-label">新增菜品</p>
+            <h2>添加菜品</h2>
+          </div>
+          <button class="icon-button" id="closeDishDialog" type="button" aria-label="关闭弹窗">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+
+        <label>
+          菜名
+          <input name="name" required maxlength="60" placeholder="例如：番茄牛腩">
+        </label>
+        <fieldset class="category-picker">
+          <legend>分类</legend>
+          <div class="category-options" id="categoryOptions"></div>
+          <div class="add-category">
+            <input id="newCategoryInput" type="text" maxlength="16" placeholder="新增分类">
+            <button class="button button--small" id="addCategoryButton" type="button">添加</button>
+          </div>
+        </fieldset>
+        <label>
+          备注
+          <textarea name="description" maxlength="180" placeholder="比如：适合周末、下次少放辣、配米饭很好吃"></textarea>
+        </label>
+        <label>
+          菜品照片
+          <input name="photo" type="file" accept="image/*">
+        </label>
+        <div class="photo-preview" id="photoPreview" aria-live="polite">未选择照片</div>
+        <div class="form-row">
+          <label>
+            时间
+            <input name="time" maxlength="24" placeholder="例如：35 分钟">
+          </label>
+          <label>
+            价格
+            <input name="price" inputmode="decimal" maxlength="16" placeholder="例如：38">
+          </label>
+        </div>
+        <label>
+          食材
+          <input name="tags" maxlength="80" placeholder="番茄、牛肉、土豆">
+        </label>
+        <button class="button button--primary button--wide" value="default" type="submit">保存菜品</button>
+      </form>
+    </dialog>
+
+    <dialog class="crop-dialog" id="cropDialog">
+      <form method="dialog" class="crop-form">
+        <div class="dialog-head">
+          <div>
+            <p class="panel-label">裁剪照片</p>
+            <h2>调整菜品照片</h2>
+          </div>
+          <button class="icon-button" id="cancelCrop" type="button" aria-label="取消裁剪">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="crop-stage">
+          <canvas id="cropCanvas" width="900" height="675" aria-label="照片裁剪预览"></canvas>
+        </div>
+        <label>
+          缩放
+          <input id="cropZoom" type="range" min="1" max="3" step="0.01" value="1">
+        </label>
+        <div class="form-row">
+          <label>
+            左右
+            <input id="cropX" type="range" min="-100" max="100" step="1" value="0">
+          </label>
+          <label>
+            上下
+            <input id="cropY" type="range" min="-100" max="100" step="1" value="0">
+          </label>
+        </div>
+        <button class="button button--primary button--wide" id="applyCrop" type="button">使用这张照片</button>
+      </form>
+    </dialog>
+
+    <dialog class="receipt-dialog" id="receiptDialog">
+      <form method="dialog" class="receipt-form">
+        <div class="dialog-head">
+          <div>
+            <p class="panel-label">快乐小家</p>
+            <h2>点菜单据</h2>
+          </div>
+          <button class="icon-button" id="closeReceipt" type="button" aria-label="关闭单据">
+            <span aria-hidden="true">×</span>
+          </button>
+        </div>
+        <div class="form-row">
+          <label>
+            日期
+            <input id="receiptDate" type="date">
+          </label>
+          <label>
+            时间（可选）
+            <input id="receiptTime" type="time">
+          </label>
+        </div>
+        <div class="receipt-paper">
+          <div class="receipt-paper__head">
+            <strong>快乐小家</strong>
+            <span id="receiptStamp"></span>
+          </div>
+          <ul id="receiptItems" class="receipt-items"></ul>
+          <div class="receipt-paper__total" id="receiptTotal"></div>
+        </div>
+        <button class="button button--primary button--wide" id="saveReceipt" type="button">保存单据</button>
+      </form>
+    </dialog>
+
+    <script src="app.js?v=16"></script>
+  </body>
+</html>
